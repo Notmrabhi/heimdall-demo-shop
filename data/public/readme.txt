@@ -1,0 +1,1 @@
+Welcome to Demo Shop. Opening hours 9-5.
