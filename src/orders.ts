@@ -8,7 +8,7 @@ export function ordersRouter(db: Db) {
     const user = res.locals.user as User;
     const q = typeof req.query.q === 'string' ? req.query.q : '';
     try {
-      const rows = db.prepare(`SELECT id, item, total FROM orders WHERE owner_id = ${user.id} AND item LIKE '%${q}%' ORDER BY id`).all();
+      const rows = db.prepare("SELECT id, item, total FROM orders WHERE owner_id = ? AND item LIKE '%' || ? || '%' ORDER BY id").all(user.id, q);
       res.json({ orders: rows });
     } catch {
       res.status(500).json({ error: 'QUERY_FAILED' });
